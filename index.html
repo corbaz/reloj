@@ -29,7 +29,8 @@
         <div class="tz-selector-row">
           <label for="timezone-select" class="input-label">City & Timezone</label>
           <div class="select-wrapper">
-            <select id="timezone-select" class="tz-select" aria-label="Select Country and Timezone">
+            <select id="timezone-select" class="tz-select" aria-label="Select Country and Timezone" autocomplete="off">
+              <option value="America/Argentina/Buenos_Aires" data-label="Buenos Aires" selected>Argentina / Uruguay / Brasil</option>
               <option value="Etc/GMT+12" data-label="Isla Baker / AoE">Isla Baker / Isla Howland (AoE)</option>
               <option value="Pacific/Pago_Pago" data-label="Samoa Americana">Samoa Americana / Niue / Midway</option>
               <option value="Pacific/Honolulu" data-label="Hawái">EE. UU. (Hawái) / Polinesia Francesa / Islas Cook</option>
@@ -39,7 +40,6 @@
               <option value="America/Mexico_City" data-label="Ciudad de México">México / EE. UU. (Centro) / Costa Rica</option>
               <option value="America/New_York" data-label="Nueva York / Este">EE. UU. (Este) / Colombia / Perú</option>
               <option value="America/Santiago" data-label="Santiago de Chile">Chile / Venezuela / Bolivia</option>
-              <option value="America/Argentina/Buenos_Aires" data-label="Buenos Aires" selected>Brasil / Argentina / Uruguay</option>
               <option value="America/Noronha" data-label="Fernando de Noronha">Brasil (Noronha) / Georgias del Sur</option>
               <option value="Atlantic/Cape_Verde" data-label="Cabo Verde">Cabo Verde / Portugal (Azores) / Groenlandia</option>
               <option value="Europe/London" data-label="Londres">Reino Unido / Portugal / Ghana</option>
@@ -124,7 +124,7 @@
       </div>
 
       <div class="version-row">
-        <span class="version-tag">v.26.1208.11.30</span>
+        <span class="version-tag">v.26.1208.11.39</span>
       </div>
 
       <!-- Status / Screen Reader Live Region -->

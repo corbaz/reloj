@@ -2,7 +2,6 @@ import {
   createCountdownTimer,
   getTimezoneDate,
   formatTzTag,
-  getTimezoneOffsetMinutes,
 } from "./countdownTimer.js";
 
 // DOM References
@@ -26,8 +25,10 @@ const timer = createCountdownTimer();
 let masterTimeoutId = null;
 
 // Default timezone: Buenos Aires (America/Argentina/Buenos_Aires). Never saved to localStorage so F5 resets cleanly.
-let currentTimeZone = "America/Argentina/Buenos_Aires";
-let currentTzLabel = "Buenos Aires";
+const DEFAULT_TIMEZONE = "America/Argentina/Buenos_Aires";
+const DEFAULT_TZ_LABEL = "Buenos Aires";
+let currentTimeZone = DEFAULT_TIMEZONE;
+let currentTzLabel = DEFAULT_TZ_LABEL;
 
 const padZero = (num) => String(num).padStart(2, "0");
 
@@ -172,31 +173,15 @@ const syncClock = async (isSilent = false) => {
   masterHeartbeat();
 };
 
-// Automatically detect client's local timezone
-const detectInitialTimezone = () => {
-  const userTz = Intl.DateTimeFormat().resolvedOptions().timeZone;
-  let matchingOption = Array.from(timezoneSelect.options).find(
-    (opt) => opt.value === userTz
+// Always initialize with Argentina (Buenos Aires) as the default timezone
+const applyDefaultTimezone = () => {
+  const defaultOption = Array.from(timezoneSelect.options).find(
+    (opt) => opt.value === DEFAULT_TIMEZONE
   );
 
-  // If exact IANA identifier is not in the list, match by current UTC offset
-  if (!matchingOption) {
-    const authoritativeNow = timer.getAuthoritativeNow();
-    const localOffsetMin = -new Date().getTimezoneOffset();
-    matchingOption = Array.from(timezoneSelect.options).find((opt) => {
-      return getTimezoneOffsetMinutes(authoritativeNow, opt.value) === localOffsetMin;
-    });
-  }
-
-  if (matchingOption) {
-    timezoneSelect.value = matchingOption.value;
-    currentTimeZone = matchingOption.value;
-    currentTzLabel = matchingOption.dataset.label || matchingOption.text;
-  } else {
-    timezoneSelect.value = "America/Argentina/Buenos_Aires";
-    currentTimeZone = "America/Argentina/Buenos_Aires";
-    currentTzLabel = "Buenos Aires";
-  }
+  timezoneSelect.value = DEFAULT_TIMEZONE;
+  currentTimeZone = DEFAULT_TIMEZONE;
+  currentTzLabel = defaultOption?.dataset.label || DEFAULT_TZ_LABEL;
 
   const tagText = formatTzTag(timer.getAuthoritativeNow(), currentTimeZone);
   clockCityLabel.textContent = `${currentTzLabel}:`;
@@ -206,9 +191,10 @@ const detectInitialTimezone = () => {
 
 // Initial boot
 const initClock = async () => {
+  applyDefaultTimezone();
   await syncClock(false);
   updateSelectOptionLabels(timer.getAuthoritativeNow());
-  detectInitialTimezone();
+  applyDefaultTimezone();
   refreshTargetInputDefault();
 };
 
